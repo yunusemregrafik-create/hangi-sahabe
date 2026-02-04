@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<title>Hangi Sahabe Karakter Yönüne Yakınsın?</title>
+<style>
+body{font-family:Arial;background:#eef2f7;padding:20px;}
+.container{max-width:950px;margin:auto;background:white;padding:25px;border-radius:12px;box-shadow:0 0 15px rgba(0,0,0,0.1);}
+button{margin-top:10px;padding:12px;width:100%;border:none;background:#2c3e50;color:white;border-radius:8px;font-size:15px;cursor:pointer;text-align:left;}
+button:hover{background:#34495e;}
+h2{text-align:center;}
+</style>
+</head>
+<body>
+<div class="container">
+<h2>Hangi Sahabe Karakter Yönüne Yakınsın?</h2>
+<div id="quiz"></div>
+</div>
+
+<script>
+const results={
+"Omer":{name:"Hz. Ömer",text:"Adalet duygun çok güçlüdür. Haksızlık karşısında susmak sana ağır gelir. Zor anlarda geri çekilmez, doğru olanın yanında durursun. İnsanlar seni sert bulabilir ama senin derdin kırmak değil, eğriyi düzeltmektir. Sorumluluk arttıkça duruşun da ağırlaşır."},
+"EbuBekir":{name:"Hz. Ebû Bekir",text:"Kalbi yumuşak ama güçlü bir yapın var. İnsanların yalnız kalmaması ve kalplerin kırılmaması senin için önemlidir. Krizde bağ kurar, sertliği yumuşatırsın. Sessiz iyilik senin yolundur."},
+"Ali":{name:"Hz. Ali",text:"Yüzey seni tatmin etmez. Olayların arkasındaki hikmeti ararsın. Düşünmeden konuşmaz, anlamadan hareket etmezsin. Derinlik senin gücündür."},
+"Osman":{name:"Hz. Osman",text:"Nazik ve zarif bir ruh taşıyorsun. Gerginliği büyütmez, ortamı yumuşatırsın. Sabır ve hayâ sende güçlüdür."},
+"Hamza":{name:"Hz. Hamza",text:"Koruyucu bir cesaretin var. Tehlike gördüğünde geri durmazsın. Gücün başkalarını savunmaya yöneliktir."},
+"Halid":{name:"Hz. Halid bin Velid",text:"Mücadele ruhun yüksek. Engel gördüğünde durmaz, yol ararsın. Krizde zihnin hızlanır ve çözüm üretirsin."},
+"Talha":{name:"Hz. Talha",text:"Bağlılık ve fedakârlık yönün derindir. Sevdiğin insanlar için kendini ortaya koymaktan çekinmezsin."},
+"Zubeyr":{name:"Hz. Zübeyr",text:"Sadakat senin temel direğindir. Güven senin için kutsaldır. Yanında olan kişi yalnız kalmaz."},
+"Abdurrahman":{name:"Hz. Abdurrahman bin Avf",text:"Üreten ve paylaşan bir yapın var. Krizde çözüm üretir, imkân bulduğunda dağıtırsın."},
+"EbuUbeyde":{name:"Hz. Ebû Ubeyde",text:"Sorumluluk bilincin yüksektir. Sana güvenilir. Görev geldiğinde sabit durursun."},
+"Bilal":{name:"Hz. Bilâl",text:"Sabır sende derindir. Zor şartlar seni yıkmaz, olgunlaştırır. Sessiz ama güçlü bir direncin vardır."},
+"Selman":{name:"Hz. Selman-ı Fârisî",text:"Hakikat arayışı senin temel yönündür. Sorgular, araştırır ve yüzeyle yetinmezsin."},
+"Cafer":{name:"Hz. Cafer bin Ebî Tâlib",text:"Hem zeki hem fedakâr bir yapın var. İnsanları ikna edebilir, zor anlarda yön gösterebilirsin."},
+"EbuZer":{name:"Hz. Ebû Zer",text:"Yanlışa tahammülün azdır. Doğruyu söylemekten çekinmezsin. İlke senin pusulandır."},
+"Sad":{name:"Hz. Sa’d bin Muâz",text:"Topluluğa sahip çıkan bir yapın var. İnsanları korur, zor anlarda liderleşirsin."},
+"Nuayman":{name:"Hz. Nuayman",text:"Ortamın yükünü hafifletirsin. Neşe senin ilacın. İnsanları güldürerek iyileştirirsin."}
+};
+
+let scores={}; Object.keys(results).forEach(k=>scores[k]=0);
+
+const questions=[
+["Bir ortamda açık bir haksızlık gördüğünde ilk iç tepkin?",["Doğru olan söylenmeli","Omer"],["Kalpler korunmalı","EbuBekir"],["Önce anlamalıyım","Ali"],["Çözüm bulmalıyım","Halid"]],
+["Gergin bir toplulukta senin varlığın?",["Netlik getirir","Omer"],["Yumuşatır","Osman"],["Derinleştirir","Ali"],["Harekete geçirir","Hamza"]],
+["Zorlayan şey?",["Haksızlığa susmak","Omer"],["Kalp kırmak","EbuBekir"],["Yüzeysellik","Selman"],["Çaresizlik","Halid"]],
+["Karar verirken?",["İlke","EbuZer"],["Merhamet","EbuBekir"],["Hikmet","Ali"],["Sonuç","Halid"]],
+["İnsanlar sana gelince?",["Yol gösteririm","Cafer"],["Teselli ederim","EbuBekir"],["Düşündürürüm","Ali"],["Ayağa kaldırırım","Hamza"]],
+["Topluluk rolün?",["Adalet sağlayan","Omer"],["Bağ kuran","Osman"],["Derin düşünen","Selman"],["Yön veren","Cafer"]],
+["Baskın yönün?",["Hak","Omer"],["Şefkat","EbuBekir"],["Hakikat","Selman"],["Mücadele","Halid"]],
+["Yanlışta?",["Müdahale","Omer"],["Yumuşatma","Osman"],["Anlama","Ali"],["Plan","Halid"]],
+["Etkileyen insan?",["Adil","Omer"],["Kalbi temiz","EbuBekir"],["Derin","Ali"],["Güçlü","Hamza"]],
+["Seni anlatan cümle?",["Doğru olan neyse o","Omer"],["Kalpler kırılmamalı","EbuBekir"],["Hakikat yüzeyde değil","Selman"],["Engel varsa aşılır","Halid"]],
+["Kriz refleksi?",["Netleşirim","Omer"],["Yumuşarım","Osman"],["Derinleşirim","Ali"],["Harekete geçerim","Hamza"]],
+["Güven sebebi?",["Netlik","Omer"],["Kalp","EbuBekir"],["Derinlik","Ali"],["Çözüm","Halid"]],
+["Gerçek güç?",["Adalet","Omer"],["Merhamet","EbuBekir"],["Hikmet","Ali"],["Cesaret","Hamza"]],
+["Yardım ederken?",["Sahiplenirim","Talha"],["Yanında kalırım","Zubeyr"],["Düşündürürüm","Ali"],["Ayağa kaldırırım","Hamza"]],
+["Besleyen şey?",["İlke","EbuZer"],["Sevgi","EbuBekir"],["Anlam","Selman"],["Hedef","Halid"]],
+["Problemde?",["Düzeltirim","Omer"],["Kırılmayı engellerim","Osman"],["Anlamaya çalışırım","Ali"],["Çözüm ararım","Halid"]],
+["Liderlik?",["Adalet","Omer"],["Koruma","Sad"],["Hikmet","Ali"],["Yol açmak","Cafer"]],
+["Yoran şey?",["Haksızlık","Omer"],["Kalp kırıklığı","EbuBekir"],["Anlamsızlık","Selman"],["Çıkışsızlık","Halid"]],
+["İç ses?",["Hak","EbuZer"],["Şefkat","EbuBekir"],["Hakikat","Selman"],["Mücadele","Hamza"]],
+["Destek olurken?",["Güç veririm","Sad"],["Kalbini tutarım","EbuBekir"],["Bilgi veririm","Ali"],["Umut veririm","Nuayman"]],
+
+["Yanlışı düzeltirken? ",["Düzeni kurarım","Omer"],["Yanlışa karşı dururum","EbuZer"],["Yumuşatırım","Osman"],["Sabrederim","Bilal"]],
+["Haksızlıkta?",["Ölçü koyarım","Omer"],["Gerçeği söylerim","EbuZer"],["Kalpleri korurum","EbuBekir"],["Çekilirim","Bilal"]],
+["Tehlikede?",["Korurum","Hamza"],["Hamle yaparım","Halid"],["Sakinleştiririm","Osman"],["Düşünürüm","Ali"]],
+["Cesaret?",["Savunmak","Hamza"],["Başarmak","Halid"],["Sabır","Bilal"],["Sükûnet","Osman"]],
+["Sorunda?",["Kalpleri korurum","EbuBekir"],["Sessiz yük alırım","Osman"],["Düşündürürüm","Ali"],["Karar veririm","Omer"]],
+["Seni anlatan?",["Şefkat","EbuBekir"],["Haya","Osman"],["Hikmet","Ali"],["Adalet","Omer"]],
+["Zor mesele?",["Hakikat ararım","Selman"],["İkna ederim","Cafer"],["Sabrederim","Bilal"],["Hüküm veririm","Omer"]],
+["Gücün?",["Arayış","Selman"],["Yön verme","Cafer"],["Sükûnet","Osman"],["İlke","EbuZer"]],
+["Bağlılık?",["Fedakârlık","Talha"],["Sadakat","Zubeyr"],["Sabır","Bilal"],["Koruma","Sad"]],
+["Savunma?",["Kendimi koyarım","Talha"],["Yanında dururum","Zubeyr"],["Düşünürüm","Ali"],["Beklerim","Bilal"]],
+["Zorlukta?",["Zarif sabır","Osman"],["Sessiz direniş","Bilal"],["Müdahale","Omer"],["Plan","Halid"]],
+["İnsanlar seni?",["Haya sahibi","Osman"],["Dayanıklı","Bilal"],["Güçlü","Hamza"],["Bilge","Ali"]],
+["Bilgi?",["Hikmet","Ali"],["İlim","Selman"],["Güç","Halid"],["Araç","Abdurrahman"]],
+["Mesele ele alış?",["Anlam","Ali"],["Metin","Selman"],["Sonuç","Halid"],["Sabır","Bilal"]],
+["Gergin ortamda?",["Hafifletirim","Nuayman"],["Derinleştiririm","Ali"],["Sakinleştiririm","Osman"],["Düzenlerim","Omer"]],
+["Emanet?",["Üretirim","Abdurrahman"],["Korurum","EbuUbeyde"],["Düşünürüm","Ali"],["Harekete geçerim","Halid"]],
+["Sorumluluk?",["İmkan üretirim","Abdurrahman"],["Sabit dururum","EbuUbeyde"],["Çekilirim","Bilal"],["Planlarım","Halid"]],
+["Topluluk zor?",["Sahip çıkarım","Sad"],["Düşündürürüm","Ali"],["Hafifletirim","Nuayman"],["Yönlendiririm","Cafer"]],
+["Arkandan?",["Doğruydu","EbuZer"],["Kalpliydi","EbuBekir"],["Derindi","Ali"],["Umuttu","Nuayman"]],
+["Hayat mottosu?",["Hak için","Omer"],["Kalp için","EbuBekir"],["Hakikat için","Selman"],["Ayağa kaldırmak","Hamza"]]
+];
+
+let current=0;
+
+function showQ(){
+let quiz=document.getElementById("quiz");
+if(current>=questions.length){showResult();return;}
+let q=questions[current];
+quiz.innerHTML="<h3>Soru "+(current+1)+": "+q[0]+"</h3>";
+q.slice(1).forEach(a=>{
+let b=document.createElement("button");
+b.innerText=a[0];
+b.onclick=()=>{scores[a[1]]++;current++;showQ();};
+quiz.appendChild(b);
+});
+}
+
+function showResult(){
+let max=0,winner="";
+for(let k in scores){if(scores[k]>max){max=scores[k];winner=k;}}
+document.getElementById("quiz").innerHTML="<h2>Sonuç: "+results[winner].name+"</h2><p>"+results[winner].text+"</p>";
+}
+
+showQ();
+</script>
+</body>
+</html>
